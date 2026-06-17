@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio sobre Uso de Internet y Autorregulación</title>
+    
+    <!-- Importación de Tailwind CSS y Google Fonts (Inter) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        /* Animaciones suaves globales */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Estilos Interactivos Premium para Test 1 (Gama Azul/Indigo) */
+        .scale-radio:checked + .scale-card {
+            border-color: #4f46e5; /* indigo-600 */
+            background-color: #eef2ff; /* indigo-50 */
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.1), 0 4px 6px -4px rgba(79, 70, 229, 0.1);
+            transform: scale(1.03);
+        }
+        .scale-radio:checked + .scale-card .scale-number {
+            color: #4338ca; /* indigo-700 */
+            transform: scale(1.1);
+        }
+        .scale-radio:checked + .scale-card .scale-label {
+            color: #1e1b4b; /* indigo-950 - Contraste máximo y legible */
+            font-weight: 700;
+        }
+        
+        /* Estilos Interactivos Premium para Test 2 (Gama Esmeralda/Menta) */
+        .scale-radio-t2:checked + .scale-card-t2 {
+            border-color: #059669; /* emerald-600 */
+            background-color: #ecfdf5; /* emerald-50 */
+            box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.1), 0 4px 6px -4px rgba(5, 150, 105, 0.1);
+            transform: scale(1.03);
+        }
+        .scale-radio-t2:checked + .scale-card-t2 .scale-number-t2 {
+            color: #047857; /* emerald-700 */
+            transform: scale(1.1);
+        }
+        .scale-radio-t2:checked + .scale-card-t2 .scale-label-t2 {
+            color: #064e3b; /* emerald-950 - Contraste máximo y legible */
+            font-weight: 700;
+        }
+
+        /* Efectos dinámicos en tarjetas ya respondidas */
+        .question-card-completed-t1 {
+            border-color: #c7d2fe !important; /* indigo-200 */
+            background-color: #fafbfd;
+        }
+        .question-card-completed-t2 {
+            border-color: #a7f3d0 !important; /* emerald-200 */
+            background-color: #f9fbf9;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-24 relative selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de progreso persistente en la cabecera -->
+    <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
+                <span class="text-sm font-bold text-slate-700">Progreso del Cuestionario</span>
+            </div>
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+                <div class="w-full sm:w-64 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-full w-0 transition-all duration-500 ease-out"></div>
+                </div>
+                <span id="progress-percent" class="text-sm font-extrabold text-slate-800 shrink-0">0 de 46 (0%)</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <!-- Encabezado Principal Premium -->
+        <header class="text-center mb-12 relative py-8 px-6 bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl shadow-xl overflow-hidden">
+            <!-- Capas de diseño abstracto de fondo -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+            
+            <span class="inline-block px-4 py-1.5 bg-indigo-500/20 text-indigo-300 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-indigo-500/30">
+                Área de Psicología & Ciencias Sociales
+            </span>
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-3xl mx-auto">
+                Estudio sobre Uso de Internet y Autorregulación
+            </h1>
+            <p class="text-slate-300 font-medium text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+                Instrumento de investigación académica confidencial, anónimo y estrictamente voluntario.
+            </p>
+        </header>
+
+        <form id="research-form" name="research-form" class="space-y-12">
+            
+            <!-- Consentimiento Informado Tarjeta Estilizada -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden transition-all-300 hover:shadow-md">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-600"></div>
+                
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                    <span class="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </span>
+                    Consentimiento Informado
+                </h2>
+                
+                <div class="text-slate-600 text-sm md:text-base mb-6 space-y-4 leading-relaxed max-w-4xl">
+                    <p>La presente investigación tiene fines exclusivamente de análisis académico. Su objetivo principal es comprender la relación dinámica entre el uso de Internet y las capacidades de autorregulación de los participantes en sus actividades cotidianas.</p>
+                    <p>Su colaboración es completamente <strong>voluntaria, segura y anónima</strong>. Toda la información recopilada será gestionada bajo estrictas políticas de confidencialidad y será analizada únicamente de forma agregada para conclusiones estadísticas del estudio.</p>
+                </div>
+                
+                <label class="flex items-start gap-4 p-5 bg-indigo-50/60 rounded-xl cursor-pointer hover:bg-indigo-50 transition-all duration-200 border border-indigo-100 group">
+                    <div class="relative flex items-center pt-0.5 shrink-0">
+                        <input type="checkbox" required class="w-5 h-5 accent-indigo-600 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-2">
+                    </div>
+                    <span class="text-sm md:text-base font-semibold text-slate-800 group-hover:text-indigo-950 transition-colors">
+                        He leído el consentimiento informado y manifiesto de forma libre y voluntaria mi acuerdo para participar en el presente estudio.
+                    </span>
+                </label>
+            </section>
+
+            <!-- Datos Sociodemográficos -->
+            <fieldset class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <legend class="text-xl font-bold text-slate-900 flex items-center gap-3 mb-6 float-left w-full border-b border-slate-100 pb-4">
+                    <span class="p-1.5 bg-slate-100 text-slate-700 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </span>
+                    Ficha Sociodemográfica
+                </legend>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 mt-4 w-full">
+                    <!-- Edad -->
+                    <div class="space-y-2">
+                        <label for="edad" class="block text-sm font-bold text-slate-700">Edad:</label>
+                        <input type="number" id="edad" name="edad" min="15" max="99" required placeholder="Ingresa tus años (ej. 21)"
+                            class="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50/50 hover:bg-slate-50 transition-all placeholder-slate-400 font-medium">
+                    </div>
+                    
+                    <!-- Semestre -->
+                    <div class="space-y-2">
+                        <label for="semestre" class="block text-sm font-bold text-slate-700">Semestre actual:</label>
+                        <input type="text" id="semestre" name="semestre" required placeholder="ej. 4to semestre"
+                            class="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50/50 hover:bg-slate-50 transition-all placeholder-slate-400 font-medium">
+                    </div>
+
+                    <!-- Sexo -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">Sexo biológico:</label>
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <label class="flex items-center justify-center gap-3 p-3.5 border border-slate-200 rounded-xl bg-slate-50/50 cursor-pointer hover:bg-slate-100/80 transition-all font-medium text-slate-700">
+                                <input type="radio" name="sexo" value="Masculino" required class="accent-indigo-600 w-5 h-5 shrink-0"> 
+                                <span>Masculino</span>
+                            </label>
+                            <label class="flex items-center justify-center gap-3 p-3.5 border border-slate-200 rounded-xl bg-slate-50/50 cursor-pointer hover:bg-slate-100/80 transition-all font-medium text-slate-700">
+                                <input type="radio" name="sexo" value="Femenino" class="accent-indigo-600 w-5 h-5 shrink-0"> 
+                                <span>Femenino</span>
+                            </label>                            
+                        </div>
+                    </div>
+
+                    <!-- Modalidad -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">Modalidad de estudios:</label>
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <label class="flex items-center justify-center gap-3 p-3.5 border border-slate-200 rounded-xl bg-slate-50/50 cursor-pointer hover:bg-slate-100/80 transition-all font-medium text-slate-700">
+                                <input type="radio" name="modalidad" value="Presencial" required class="accent-indigo-600 w-5 h-5 shrink-0"> 
+                                <span>Presencial</span>
+                            </label>
+                            <label class="flex items-center justify-center gap-3 p-3.5 border border-slate-200 rounded-xl bg-slate-50/50 cursor-pointer hover:bg-slate-100/80 transition-all font-medium text-slate-700">
+                                <input type="radio" name="modalidad" value="Semipresencial" class="accent-indigo-600 w-5 h-5 shrink-0"> 
+                                <span>Semipresencial</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Carrera -->
+                    <div class="md:col-span-2 space-y-2">
+                        <label for="carrera" class="block text-sm font-bold text-slate-700">Carrera universitaria:</label>
+                        <div class="relative">
+                            <select id="carrera" name="carrera" required 
+                                class="w-full p-3.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50/50 hover:bg-slate-50 appearance-none transition-all cursor-pointer font-medium text-slate-700">
+                                <option value="" disabled selected>Selecciona tu carrera...</option>
+                                <option value="Psicología">Psicología</option>
+                                <option value="Psicopedagogía">Psicopedagogía</option>
+                                <option value="Ciencias de la Comunicación">Ciencias de la Comunicación</option>
+                                <option value="Relaciones Internacionales">Relaciones Internacionales</option>
+                                <option value="Derecho">Derecho</option>
+                                <option value="Medicina">Medicina</option>
+                                <option value="Fisioterapia y Kinesiología">Fisioterapia y Kinesiología</option>
+                                <option value="Nutrición y Dietética">Nutrición y Dietética</option>
+                                <option value="Bioquímica y Farmacia">Bioquímica y Farmacia</option>
+                                <option value="Ingeniería Comercial">Ingeniería Comercial</option>
+                                <option value="Administración de Empresas">Administración de Empresas</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Contaduría Pública">Contaduría Pública</option>
+                                <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+                                <option value="Ingeniería en Redes">Ingeniería en Redes</option>
+                                <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ================= INSTRUMENTO 1 ================= -->
+            <section class="border-t-2 border-indigo-200 pt-10">
+                <header class="mb-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 font-bold rounded-lg text-xs uppercase tracking-wide">
+                            Escala 1 — GPIUS2
+                        </span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-indigo-950 tracking-tight">
+                        Primera Parte: Uso Problemático de Internet
+                    </h2>
+                    
+                    <div class="mt-4 p-5 bg-gradient-to-r from-indigo-50/80 to-slate-50 border border-indigo-100 rounded-2xl flex items-start gap-4 shadow-sm">
+                        <span class="p-1 bg-indigo-100 text-indigo-700 rounded-lg shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-indigo-900 text-sm">Instrucciones de Respuesta:</h4>
+                            <p class="text-slate-600 text-sm mt-0.5 leading-relaxed">
+                                Evalúe cada una de las siguientes afirmaciones. Seleccione el nivel (del <strong>1 al 6</strong>) que mejor represente su grado de acuerdo, donde <strong>1</strong> significa "Totalmente en desacuerdo" y <strong>6</strong> "Totalmente de acuerdo".
+                            </p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Contenedor donde se insertarán las tarjetas de las preguntas de Test 1 -->
+                <div id="questions-container-1" class="space-y-6"></div>
+            </section>
+
+            <!-- ================= INSTRUMENTO 2 ================= -->
+            <section class="border-t-2 border-emerald-200 pt-10">
+                <header class="mb-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-700 font-bold rounded-lg text-xs uppercase tracking-wide">
+                            Escala 2 — SSRQ
+                        </span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-emerald-950 tracking-tight">
+                        Segunda Parte: Autorregulación
+                    </h2>
+                    
+                    <div class="mt-4 p-5 bg-gradient-to-r from-emerald-50/80 to-slate-50 border border-emerald-100 rounded-2xl flex items-start gap-4 shadow-sm">
+                        <span class="p-1 bg-emerald-100 text-emerald-700 rounded-lg shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-emerald-900 text-sm">Instrucciones de Respuesta:</h4>
+                            <p class="text-slate-600 text-sm mt-0.5 leading-relaxed">
+                                A continuación, evalúe las afirmaciones sobre su conducta. Indique de qué manera está de acuerdo o en desacuerdo (del <strong>1 al 5</strong>), donde <strong>1</strong> representa "Totalmente en desacuerdo" y <strong>5</strong> representa "Totalmente de acuerdo".
+                            </p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Contenedor donde se insertarán las tarjetas de las preguntas de Test 2 -->
+                <div id="questions-container-2" class="space-y-6"></div>
+            </section>
+
+            <!-- Pie de Formulario y Botón de Envío -->
+            <footer class="mt-16 flex flex-col items-center border-t border-slate-200 pt-12">
+                <div class="text-center max-w-lg mb-6">
+                    <p class="text-slate-500 text-sm font-medium">
+                        Por favor, asegúrese de haber respondido todas las preguntas. Su progreso se registra arriba.
+                    </p>
+                </div>
+                
+                <button type="submit" id="submit-btn" 
+                    class="group relative inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-extrabold py-4 px-10 md:px-16 rounded-2xl shadow-lg hover:shadow-indigo-500/20 hover:shadow-xl transition-all duration-300 w-full md:w-auto text-lg overflow-hidden transform hover:-translate-y-0.5">
+                    <span class="relative z-10 flex items-center gap-3">
+                        Enviar respuestas
+                        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </span>
+                </button>
+                <div id="message-box" class="mt-6 w-full max-w-2xl"></div>
+            </footer>
+
+        </form>
+    </main>
+
+    <script>
+        // ================= DATOS TEST 1 (GPIUS2) =================
+        const test1_items = [
+            "Prefiero la interacción social en línea a la comunicación cara a cara.",
+            "He utilizado Internet para hablar con otros cuando me sentía aislado/a.",
+            "Cuando no he estado conectado/a por algún tiempo, me preocupo con la idea de conectarme.",
+            "Tengo dificultades para controlar la cantidad de tiempo que paso en línea.",
+            "Mi uso de Internet me ha dificultado la gestión de mi vida.",
+            "La interacción social en línea me resulta más cómoda que la interacción cara a cara.",
+            "He utilizado Internet para sentirme mejor cuando estaba desanimado/a.",
+            "Me sentiría perdido/a si no pudiera conectarme a Internet.",
+            "Me resulta difícil controlar mi uso de Internet.",
+            "He faltado a compromisos o actividades sociales debido a mi uso de Internet.",
+            "Prefiero comunicarme con la gente en línea en lugar de cara a cara.",
+            "He utilizado Internet para sentirme mejor cuando me he sentido molesto/a.",
+            "Pienso obsesivamente en conectarme cuando estoy desconectado/a.",
+            "Cuando estoy desconectado/a, me cuesta mucho resistir el deseo de conectarme.",
+            "Mi uso de Internet ha creado problemas en mi vida."
+        ];
+
+        const scaleTest1 = [
+            { val: 1, text: "Totalmente en desacuerdo" },
+            { val: 2, text: "Bastante en desacuerdo" },
+            { val: 3, text: "Un poco en desacuerdo" },
+            { val: 4, text: "Un poco de acuerdo" },
+            { val: 5, text: "Bastante de acuerdo" },
+            { val: 6, text: "Totalmente de acuerdo" }
+        ];
+
+        // ================= DATOS TEST 2 (SSRQ) =================
+        const test2_items = [
+            "Generalmente hago seguimiento de mi progreso hacia mis metas.",
+            "Tengo dificultades para decidirme sobre las cosas.",
+            "Me distraigo fácilmente de mis planes.",
+            "No noto los efectos de mis acciones hasta que es demasiado tarde.",
+            "Soy capaz de lograr las metas que me propongo.",
+            "Pospongo la toma de decisiones.",
+            "Me cuesta notar cuándo ya he tenido suficiente (alcohol, comida, dulces).",
+            "Si quisiera cambiar, estoy seguro(a) de que podría hacerlo.",
+            "Cuando se trata de decidir un cambio, me siento abrumado(a) por las opciones.",
+            "Me cuesta continuar con algo una vez que he decidido hacerlo.",
+            "No parece que aprenda de mis errores.",
+            "Puedo mantener un plan cuando está funcionando bien.",
+            "Generalmente solo necesito cometer un error una vez para aprender de él.",
+            "Tengo estándares personales y trato de cumplirlos.",
+            "Tan pronto como veo un problema o desafío, comienzo a buscar soluciones.",
+            "Me cuesta establecer metas para mí mismo(a).",
+            "Tengo mucha fuerza de voluntad.",
+            "Cuando intento cambiar algo, presto atención a cómo lo estoy haciendo.",
+            "Tengo dificultades para hacer planes que me ayuden a alcanzar mis metas.",
+            "Soy capaz de resistir la temptación.",
+            "Me fijo metas y hago seguimiento de mi progreso.",
+            "La mayor parte del tiempo no presto atención a lo que estoy haciendo.",
+            "Tiendo a seguir haciendo lo mismo, incluso cuando no funciona.",
+            "Generalmente puedo encontrar varias alternativas cuando quiero cambiar algo.",
+            "Una vez que tengo una meta, normalmente puedo planificar cómo alcanzarla.",
+            "Si decido cambiar algo, presto mucha atención a cómo lo estoy haciendo.",
+            "A menudo no me doy cuenta de lo que estoy haciendo hasta que alguien me lo señala.",
+            "Generalmente pienso antes de actuar.",
+            "Aprendo de mis errores.",
+            "Sé cómo quiero ser.",
+            "Antes de tomar una decisión, considero lo que probablemente sucederá."
+        ];
+
+        const scaleTest2 = [
+            { val: 1, text: "Totalmente en desacuerdo" },
+            { val: 2, text: "En desacuerdo" },
+            { val: 3, text: "Ni de acuerdo ni en desacuerdo" },
+            { val: 4, text: "De acuerdo" },
+            { val: 5, text: "Totalmente de acuerdo" }
+        ];
+
+        const container1 = document.getElementById('questions-container-1');
+        const container2 = document.getElementById('questions-container-2');
+
+        test1_items.forEach((text, index) => {
+            const qNum = index + 1;
+            const html = `
+                <article id="card-t1-q${qNum}" class="p-6 md:p-8 border border-slate-200 rounded-3xl bg-white shadow-sm hover:shadow-md transition-all-300 relative group">
+                    <!-- Icono dinámico de check para confirmar completado -->
+                    <span id="check-t1-q${qNum}" class="absolute top-4 right-4 text-emerald-600 opacity-0 transform scale-50 transition-all duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                    
+                    <div class="flex items-start gap-4 mb-6 pr-6">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-700 font-extrabold text-base shrink-0 shadow-inner group-hover:bg-indigo-100 transition-colors">${qNum}</span>
+                        <p class="font-semibold text-slate-800 text-base md:text-lg leading-relaxed pt-1.5">${text}</p>
+                    </div>
+                    
+                    <!-- Grid de 6 opciones táctiles y perfectamente responsivas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 w-full">
+                        ${scaleTest1.map(opt => `
+                            <label class="cursor-pointer h-full relative block group">
+                                <input type="radio" name="t1_q${qNum}" value="${opt.val}" required class="scale-radio sr-only" onchange="markQuestionCompleted(1, ${qNum})">
+                                <div class="scale-card flex flex-col items-center justify-center h-full p-4 bg-white border-2 border-slate-200 rounded-2xl group-hover:border-indigo-300 group-hover:bg-indigo-50/20 transition-all duration-200 shadow-sm">
+                                    <span class="scale-number text-2xl font-black text-slate-400 transition-all duration-200 mb-1">${opt.val}</span>
+                                    <span class="scale-label text-xs md:text-sm leading-tight font-medium text-slate-600 text-center tracking-tight transition-all duration-200">${opt.text}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </article>
+            `;
+            container1.insertAdjacentHTML('beforeend', html);
+        });
+
+        test2_items.forEach((text, index) => {
+            const qNum = index + 1;
+            const html = `
+                <article id="card-t2-q${qNum}" class="p-6 md:p-8 border border-slate-200 rounded-3xl bg-white shadow-sm hover:shadow-md transition-all-300 relative group">
+                    <!-- Icono dinámico de check para confirmar completado -->
+                    <span id="check-t2-q${qNum}" class="absolute top-4 right-4 text-emerald-600 opacity-0 transform scale-50 transition-all duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                    
+                    <div class="flex items-start gap-4 mb-6 pr-6">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 font-extrabold text-base shrink-0 shadow-inner group-hover:bg-emerald-100 transition-colors">${qNum}</span>
+                        <p class="font-semibold text-slate-800 text-base md:text-lg leading-relaxed pt-1.5">${text}</p>
+                    </div>
+                    
+                    <!-- Grid de 5 opciones táctiles y perfectamente responsivas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 w-full">
+                        ${scaleTest2.map(opt => `
+                            <label class="cursor-pointer h-full relative block group">
+                                <input type="radio" name="t2_q${qNum}" value="${opt.val}" required class="scale-radio-t2 sr-only" onchange="markQuestionCompleted(2, ${qNum})">
+                                <div class="scale-card-t2 flex flex-col items-center justify-center h-full p-4 bg-white border-2 border-slate-200 rounded-2xl group-hover:border-emerald-300 group-hover:bg-emerald-50/20 transition-all duration-200 shadow-sm">
+                                    <span class="scale-number-t2 text-2xl font-black text-slate-400 transition-all duration-200 mb-1">${opt.val}</span>
+                                    <span class="scale-label-t2 text-xs md:text-sm leading-tight font-medium text-slate-600 text-center tracking-tight transition-all duration-200">${opt.text}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </article>
+            `;
+            container2.insertAdjacentHTML('beforeend', html);
+        });
+
+        // ================= SISTEMA DE INTERACCIÓN ACTIVA DE PROGRESO =================
+        const totalQuestions = test1_items.length + test2_items.length; // 46
+
+        function updateProgress() {
+            let answeredCount = 0;
+            
+            // Contar respondidas en Test 1
+            for (let i = 1; i <= test1_items.length; i++) {
+                if (document.querySelector(`input[name="t1_q${i}"]:checked`)) {
+                    answeredCount++;
+                }
+            }
+            
+            // Contar respondidas en Test 2
+            for (let i = 1; i <= test2_items.length; i++) {
+                if (document.querySelector(`input[name="t2_q${i}"]:checked`)) {
+                    answeredCount++;
+                }
+            }
+
+            // Calcular porcentaje exacto
+            const percent = Math.round((answeredCount / totalQuestions) * 100);
+            
+            // Actualizar elementos visuales de la barra de progreso
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercentText = document.getElementById('progress-percent');
+            
+            progressBar.style.width = `${percent}%`;
+            progressPercentText.innerText = `${answeredCount} de ${totalQuestions} (${percent}%)`;
+        }
+
+        // Marcar visualmente el estado de una pregunta completada
+        function markQuestionCompleted(testNum, qNum) {
+            const cardId = `card-t${testNum}-q${qNum}`;
+            const checkId = `check-t${testNum}-q${qNum}`;
+            
+            const card = document.getElementById(cardId);
+            const checkIcon = document.getElementById(checkId);
+            
+            if (testNum === 1) {
+                card.classList.add('question-card-completed-t1');
+            } else {
+                card.classList.add('question-card-completed-t2');
+            }
+            
+            // Animación suave del check icon
+            checkIcon.classList.remove('opacity-0', 'scale-50');
+            checkIcon.classList.add('opacity-100', 'scale-100');
+            
+            // Actualizar progreso global del cuestionario
+            updateProgress();
+        }
+
+        // ================= LÓGICA DE ENVÍO DE DATOS =================
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyKQSdddjUFhydAcm3sae1Xa0O08Yi8oe-CcotaFxEp68qNe6bVYhjUow3Xgw7RRLWT/exec';
+        const form = document.forms['research-form'];
+        const submitBtn = document.getElementById('submit-btn');
+        const messageBox = document.getElementById('message-box');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Estado de procesamiento y animación del botón
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <span class="relative z-10 flex items-center gap-3">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Procesando y enviando datos de forma segura...
+                </span>
+            `;
+            submitBtn.classList.add('opacity-85', 'cursor-not-allowed');
+            messageBox.innerHTML = '';
+
+            fetch(scriptURL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                body: new FormData(form)
+            })
+            .then(response => {
+                // Mensaje estético de éxito
+                messageBox.innerHTML = `
+                    <div class="bg-gradient-to-r from-emerald-500/10 to-teal-500/5 border border-emerald-500/20 text-emerald-950 p-6 rounded-2xl shadow-md flex items-start animate-fade-in gap-4" role="alert">
+                        <span class="p-2 bg-emerald-500 text-white rounded-full shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <p class="font-bold text-lg mb-1 text-emerald-900">¡Registro Completado con Éxito!</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">Las respuestas de ambos instrumentos de evaluación han sido procesadas de forma confidencial y enviadas correctamente. Su participación es muy valiosa para nosotros.</p>
+                        </div>
+                    </div>`;
+                form.reset();
+                
+                // Limpiar estados de las tarjetas
+                document.querySelectorAll('article').forEach(card => {
+                    card.classList.remove('question-card-completed-t1', 'question-card-completed-t2');
+                });
+                document.querySelectorAll('[id^="check-"]').forEach(check => {
+                    check.classList.add('opacity-0', 'scale-50');
+                });
+                
+                resetButton();
+                updateProgress();
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                // Mensaje estético de error
+                messageBox.innerHTML = `
+                    <div class="bg-rose-50 border border-rose-200 text-rose-950 p-6 rounded-2xl shadow-md flex items-start animate-fade-in gap-4" role="alert">
+                        <span class="p-2 bg-rose-600 text-white rounded-full shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </span>
+                        <div>
+                            <p class="font-bold text-lg mb-1 text-rose-900">Error de conexión detectado</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">No ha sido posible consolidar la comunicación con la base de datos en este instante. Por favor, compruebe su conexión e intente enviar el formulario de nuevo.</p>
+                        </div>
+                    </div>`;
+                resetButton();
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        function resetButton() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `
+                <span class="relative z-10 flex items-center gap-3">
+                    Enviar respuestas
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </span>
+            `;
+            submitBtn.classList.remove('opacity-85', 'cursor-not-allowed');
+        }
+    </script>
+    
+    <style>
+        /* Animación suave de aparición para alertas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { 
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+    </style>
+</body>
+</html>
